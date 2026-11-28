@@ -42,10 +42,10 @@
       height: 100%;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.6; /* 稍暗一点，不抢文字风头 */
+      opacity: 0.6; 
     }
 
-    /* 顶部导航（模仿截图右上角） */
+    /* 顶部导航 */
     .top-nav {
       position: absolute;
       top: 20px;
@@ -204,6 +204,14 @@
       justify-content: center;
       color: var(--text-muted);
       font-size: 12px;
+      overflow: hidden; /* 加了 overflow 以防图片溢出 */
+    }
+    
+    /* 新增：团队头像图片样式 */
+    .team-avatar-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .team-name {
@@ -217,7 +225,7 @@
       color: var(--text-muted);
     }
 
-    /* 列表式文章区域（模仿截图） */
+    /* 列表式文章区域 */
     .post-list {
       display: flex;
       flex-direction: column;
@@ -307,8 +315,8 @@
     <!-- 头部区域 -->
     <header class="header-section">
       <div class="avatar">
-        <!-- 替换为您自己的头像图片名字 -->
-        <img src="avatar.jpg" alt="惰性气体">
+        <!-- 修改了这里：路径加上了 images/ -->
+        <img src="images/avatar.jpg" alt="惰性气体">
       </div>
       <h1 class="name">惰性气体</h1>
       <div class="subtitle">NOBLEGAS</div>
@@ -340,7 +348,7 @@
       <div class="section-content">
         <p class="bio-text" style="margin-bottom: 15px;">重庆老玩家集团</p>
         <div class="team-grid">
-          <!-- 人机社按钮 -->
+          <!-- 人机社按钮（以后有头像了可以用 <img src="images/renji.jpg"> 替换掉“头像”两个字） -->
           <a href="#" class="team-card">
             <div class="team-avatar-placeholder">头像</div>
             <div class="team-name">人机社</div>
@@ -356,12 +364,11 @@
       </div>
     </section>
 
-    <!-- 文章列表区域（模仿截图） -->
+    <!-- 文章列表区域 -->
     <section class="section">
       <div class="section-title">文章</div>
       <div class="section-content">
         <div class="post-list">
-          <!-- 预览文章，点击跳转到 blog.html -->
           <a href="blog.html" class="post-item">
             <div class="post-left">
               <span class="post-date">2024-05-20</span>
@@ -382,7 +389,7 @@
     </section>
   </div>
 
-  <!-- 烟花脚本 (与之前完全一致的轻量烟花代码) -->
+  <!-- 烟花脚本 -->
   <script>
     (function() {
       const canvas = document.getElementById('fireworks-canvas');
@@ -426,7 +433,6 @@
         explode(x, y, Math.random() * 360);
       }, 1200);
 
-      // 点击背景放烟花
       document.addEventListener('click', (e) => {
         if (e.target.closest('.container') || e.target.closest('.top-nav')) return;
         explode(e.clientX, e.clientY, Math.random() * 360);
