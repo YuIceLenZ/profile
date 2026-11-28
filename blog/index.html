@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>博客 - 惰性气体</title>
+  <style>
+    /* 与主页完全一致的暗色主题 */
+    :root {
+      --bg-color: #0d1117;
+      --text-main: #e6edf3;
+      --text-muted: #8b949e;
+      --border-color: #30363d;
+      --card-bg: #161b22;
+      --hover-bg: #21262d;
+      --accent: #58a6ff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .top-nav {
+      padding: 20px 40px;
+      display: flex;
+      gap: 20px;
+      border-bottom: 1px solid var(--border-color);
+      background-color: var(--bg-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .top-nav a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .top-nav a:hover { color: var(--accent); }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+
+    .page-title {
+      font-size: 32px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .page-desc {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    /* 博客文章卡片 */
+    .blog-post-card {
+      display: block;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 20px;
+      text-decoration: none;
+      color: var(--text-main);
+      transition: all 0.2s;
+    }
+
+    .blog-post-card:hover {
+      border-color: var(--text-muted);
+      transform: translateX(5px);
+    }
+
+    .blog-date {
+      font-size: 12px;
+      color: var(--accent);
+      font-family: monospace;
+      margin-bottom: 8px;
+    }
+
+    .blog-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .blog-excerpt {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 15px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .read-more {
+      font-size: 13px;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    /* 返回顶部/主页按钮 */
+    .back-home {
+      display: inline-block;
+      margin-top: 40px;
+      padding: 10px 20px;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .back-home:hover {
+      background-color: var(--hover-bg);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 顶部导航 -->
+  <div class="top-nav">
+    <a href="index.html">← 返回主页</a>
+    <a href="blog.html" style="color: var(--accent);">Blog</a>
+  </div>
+
+  <div class="container">
+    <h1 class="page-title">Blog</h1>
+    <p class="page-desc">记录关于代码、政治、二次元与生活的随想。</p>
+
+    <!-- ========================================== -->
+    <!-- 以后你要写新文章，就把下面这块复制一份放最上面 -->
+    <!-- ========================================== -->
+    
+    <!-- 文章 1（示例） -->
+    <a href="#" class="blog-post-card">
+      <div class="blog-date">2024-05-20</div>
+      <h2 class="blog-title">欢迎来到我的博客，这是第一篇文章</h2>
+      <p class="blog-excerpt">这是一段文章的摘要。因为我不会写代码，所以我以后只需要在这里修改文字，就能发布一篇新文章了。这里的排版非常干净舒服。</p>
+      <span class="read-more">阅读全文 →</span>
+    </a>
+
+    <!-- 文章 2（示例） -->
+    <a href="#" class="blog-post-card">
+      <div class="blog-date">2024-05-15</div>
+      <h2 class="blog-title">关于自由主义的随想</h2>
+      <p class="blog-excerpt">我更愿意去相信未来将是自由主义的时代。目前正在研读一些前人们的著作，这篇文章记录了一些我的读书笔记。</p>
+      <span class="read-more">阅读全文 →</span>
+    </a>
+
+    <!-- ========================================== -->
+    <!-- 复制区域结束 -->
+    <!-- ========================================== -->
+
+    <a href="index.html" class="back-home">← 返回主页</a>
+  </div>
+
+</body>
+</html>
