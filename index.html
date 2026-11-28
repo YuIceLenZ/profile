@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>自我介绍 · 烟花点缀</title>
   <style>
-    /* 全局重置与变量 */
     * {
       margin: 0;
       padding: 0;
@@ -26,23 +25,19 @@
       overflow-x: hidden;
     }
 
-    /* 烟花画布 —— 固定全屏，置于底层 */
     #fireworks-canvas {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
-      pointer-events: none;  /* 让点击穿透，不干扰卡片交互 */
+      pointer-events: none;
       z-index: 0;
     }
 
-    /* 主卡片 —— 干净、柔和阴影、圆角，现在位于烟花上方 */
     .intro-card {
       max-width: 780px;
       width: 100%;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(4px);
       background: #ffffff;
       border-radius: 2.5rem;
       box-shadow: 0 25px 45px -12px rgba(0, 20, 30, 0.25),
@@ -52,7 +47,7 @@
       transition: transform 0.25s ease, box-shadow 0.3s ease;
       border: 1px solid rgba(255, 255, 255, 0.7);
       position: relative;
-      z-index: 10;           /* 保证卡片在烟花上面 */
+      z-index: 10;
     }
 
     .intro-card:hover {
@@ -61,7 +56,6 @@
                   0 15px 25px -10px rgba(0, 0, 0, 0.1);
     }
 
-    /* 头像区域 */
     .avatar-section {
       display: flex;
       flex-direction: column;
@@ -85,11 +79,16 @@
       border: 4px solid white;
       transition: all 0.2s;
       margin-bottom: 1rem;
+      overflow: hidden; /* 新增：防止图片溢出圆角 */
     }
 
-    .avatar span {
-      font-size: 3.5rem;
-      line-height: 1;
+    /* 新增：图片头像样式 */
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;    /* 裁剪铺满，不变形 */
+      border-radius: 50%;   /* 圆形 */
+      display: block;
     }
 
     .name {
@@ -233,7 +232,6 @@
       padding-top: 1.5rem;
     }
 
-    /* 响应式调整 */
     @media (max-width: 550px) {
       .intro-card {
         padding: 2rem 1.5rem;
@@ -248,10 +246,6 @@
         width: 110px;
         height: 110px;
         font-size: 3.2rem;
-      }
-
-      .avatar span {
-        font-size: 2.8rem;
       }
 
       .bio {
@@ -270,7 +264,6 @@
       }
     }
 
-    /* 深色模式偏好（可选，但保留浅色干净风格；若用户系统深色，可微调但保持可读性） */
     @media (prefers-color-scheme: dark) {
       body {
         background: linear-gradient(145deg, #1a202c 0%, #1e2b3c 100%);
@@ -334,13 +327,13 @@
   </style>
 </head>
 <body>
-  <!-- 烟花画布，全屏展示，背景透明，不会阻挡交互 -->
   <canvas id="fireworks-canvas"></canvas>
 
   <main class="intro-card">
     <div class="avatar-section">
       <div class="avatar">
-        <span>👤</span>
+        <!-- 把 avatar.jpg 换成你自己的图片文件名 -->
+        <img src="avatar.jpg" alt="我的头像">
       </div>
       <h1 class="name">Alex Chen</h1>
       <div class="tagline">
@@ -390,11 +383,9 @@
 
   <script>
     (function() {
-      // 获取画布
       const canvas = document.getElementById('fireworks-canvas');
       const ctx = canvas.getContext('2d');
 
-      // 尺寸管理
       let width = window.innerWidth;
       let height = window.innerHeight;
 
@@ -407,27 +398,23 @@
       window.addEventListener('resize', resizeCanvas);
       resizeCanvas();
 
-      // 粒子数组
       let particles = [];
-      // 最大粒子数，防止性能问题
       const MAX_PARTICLES = 350;
 
-      // 随机生成烟花位置 (x, y)
       function randomFireworkPosition() {
-        const x = Math.random() * width * 0.8 + width * 0.1;   // 水平 10% ~ 90%
-        const y = Math.random() * height * 0.6 + height * 0.1; // 垂直 10% ~ 70%
+        const x = Math.random() * width * 0.8 + width * 0.1;
+        const y = Math.random() * height * 0.6 + height * 0.1;
         return { x, y };
       }
 
-      // 生成一次烟花爆炸 (添加很多粒子)
       function explodeFirework(x, y, baseColor = null) {
-        const count = 40 + Math.floor(Math.random() * 35); // 40~75 个粒子
+        const count = 40 + Math.floor(Math.random() * 35);
         const hue = baseColor !== null ? baseColor : Math.random() * 360;
         for (let i = 0; i < count; i++) {
           if (particles.length > MAX_PARTICLES) break;
 
           const angle = Math.random() * Math.PI * 2;
-          const speed = 2 + Math.random() * 4.5; // 速度范围 2~6.5
+          const speed = 2 + Math.random() * 4.5;
           const vx = Math.cos(angle) * speed;
           const vy = Math.sin(angle) * speed;
 
@@ -456,9 +443,8 @@
         }
       }
 
-      // 自动定时发射烟花 (随机间隔)
       function scheduleFireworks() {
-        const delay = 700 + Math.random() * 800; // 0.7s ~ 1.5s
+        const delay = 700 + Math.random() * 800;
         setTimeout(() => {
           const burstCount = 1 + Math.floor(Math.random() * 2.5);
           for (let i = 0; i < burstCount; i++) {
@@ -472,7 +458,6 @@
         }, delay);
       }
 
-      // 动画循环
       function animate() {
         ctx.clearRect(0, 0, width, height);
 
@@ -508,10 +493,8 @@
         requestAnimationFrame(animate);
       }
 
-      // 启动动画
       animate();
 
-      // 启动烟花调度
       window.addEventListener('load', () => {
         setTimeout(() => {
           const { x, y } = randomFireworkPosition();
@@ -526,7 +509,6 @@
         scheduleFireworks();
       });
 
-      // 点击卡片外区域生成烟花
       document.addEventListener('click', function(e) {
         const card = document.querySelector('.intro-card');
         if (card && card.contains(e.target)) {
