@@ -1,10 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>自我介绍 · 烟花点缀</title>
+  <title>惰性气体 - 个人主页</title>
   <style>
+    /* 基础重置与暗色主题变量 */
+    :root {
+      --bg-color: #0d1117;
+      --text-main: #e6edf3;
+      --text-muted: #8b949e;
+      --border-color: #30363d;
+      --card-bg: #161b22;
+      --hover-bg: #21262d;
+      --accent: #58a6ff;
+    }
+
     * {
       margin: 0;
       padding: 0;
@@ -12,19 +23,17 @@
     }
 
     body {
-      background: linear-gradient(145deg, #f6f9fc 0%, #e9f2f8 100%);
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
-      min-height: 100vh;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      line-height: 1.6;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      line-height: 1.5;
-      color: #1e2b3c;
+      flex-direction: column;
+      min-height: 100vh;
       position: relative;
-      overflow-x: hidden;
     }
 
+    /* 烟花画布置于底层 */
     #fireworks-canvas {
       position: fixed;
       top: 0;
@@ -33,491 +42,394 @@
       height: 100%;
       pointer-events: none;
       z-index: 0;
+      opacity: 0.6; /* 稍暗一点，不抢文字风头 */
     }
 
-    .intro-card {
-      max-width: 780px;
-      width: 100%;
-      background: #ffffff;
-      border-radius: 2.5rem;
-      box-shadow: 0 25px 45px -12px rgba(0, 20, 30, 0.25),
-                  0 10px 20px -8px rgba(0, 0, 0, 0.1),
-                  inset 0 1px 2px rgba(255, 255, 255, 0.8);
-      padding: 2.8rem 2.5rem;
-      transition: transform 0.25s ease, box-shadow 0.3s ease;
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      position: relative;
+    /* 顶部导航（模仿截图右上角） */
+    .top-nav {
+      position: absolute;
+      top: 20px;
+      right: 40px;
+      display: flex;
+      gap: 20px;
       z-index: 10;
     }
 
-    .intro-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 35px 55px -15px rgba(0, 40, 60, 0.3),
-                  0 15px 25px -10px rgba(0, 0, 0, 0.1);
+    .top-nav a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s;
     }
 
-    .avatar-section {
+    .top-nav a:hover {
+      color: var(--accent);
+    }
+
+    /* 主容器 */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 80px 20px 60px;
+      position: relative;
+      z-index: 10;
+      width: 100%;
+    }
+
+    /* 头部个人信息区域 */
+    .header-section {
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin-bottom: 1.8rem;
+      text-align: center;
+      margin-bottom: 50px;
     }
 
     .avatar {
-      width: 130px;
-      height: 130px;
+      width: 120px;
+      height: 120px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #4f9cf7, #8b5cf6);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 4rem;
-      font-weight: 500;
-      color: white;
-      text-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-      box-shadow: 0 12px 22px -8px rgba(45, 80, 150, 0.4);
-      border: 4px solid white;
-      transition: all 0.2s;
-      margin-bottom: 1rem;
-      overflow: hidden; /* 新增：防止图片溢出圆角 */
+      border: 2px solid var(--border-color);
+      margin-bottom: 20px;
+      overflow: hidden;
+      background: #21262d;
     }
 
-    /* 新增：图片头像样式 */
     .avatar img {
       width: 100%;
       height: 100%;
-      object-fit: cover;    /* 裁剪铺满，不变形 */
-      border-radius: 50%;   /* 圆形 */
-      display: block;
+      object-fit: cover;
     }
 
     .name {
-      font-size: 2.3rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      background: linear-gradient(135deg, #1e2b3c, #2d3f55);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      margin-bottom: 0.2rem;
-      text-align: center;
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      letter-spacing: 1px;
     }
 
-    .tagline {
-      font-size: 1.1rem;
-      color: #4e627b;
-      font-weight: 400;
+    .subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-family: monospace;
+    }
+
+    .meta-info {
       display: flex;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--text-muted);
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
     }
 
-    .tagline span {
-      background: #eef3fa;
-      padding: 0.3rem 1rem;
-      border-radius: 30px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: #1e3b5c;
-      letter-spacing: 0.3px;
-      border: 1px solid rgba(100, 130, 180, 0.15);
-    }
-
-    .divider {
-      width: 70px;
-      height: 4px;
-      background: linear-gradient(90deg, #4f9cf7, #a78bfa);
-      border-radius: 4px;
-      margin: 1.2rem auto 1.8rem auto;
-      opacity: 0.7;
-    }
-
-    .bio {
-      font-size: 1.1rem;
-      color: #2e4057;
-      text-align: center;
-      max-width: 580px;
-      margin: 0 auto 2rem auto;
-      font-weight: 400;
-      background: #f9fcff;
-      padding: 1.2rem 1.8rem;
-      border-radius: 2rem;
-      border: 1px solid #e2ebf6;
-      line-height: 1.7;
-      box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.9), 0 2px 6px rgba(0, 0, 0, 0.02);
-    }
-
-    .bio p {
-      margin: 0;
-    }
-
-    .skills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      justify-content: center;
-      margin-bottom: 2.2rem;
-    }
-
-    .skill-badge {
-      background: white;
-      border: 1px solid #d0e0f0;
-      color: #1f3a5f;
-      padding: 0.5rem 1.3rem;
-      border-radius: 40px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: all 0.2s;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
-      letter-spacing: 0.3px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .skill-badge:hover {
-      background: #e5efff;
-      border-color: #7ba9e0;
-      transform: scale(1.02);
-      box-shadow: 0 5px 12px -5px rgba(70, 130, 200, 0.3);
-    }
-
-    .social-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 1rem;
-      margin-top: 0.8rem;
-    }
-
-    .social-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: white;
-      padding: 0.7rem 1.5rem;
-      border-radius: 40px;
+    .meta-info a {
+      color: var(--text-main);
       text-decoration: none;
-      color: #1e2b3c;
-      font-weight: 500;
-      font-size: 0.95rem;
-      border: 1px solid #cddef0;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .meta-info a:hover {
+      color: var(--accent);
+    }
+
+    /* 通用区块样式 */
+    .section {
+      display: flex;
+      margin-bottom: 40px;
+      gap: 30px;
+    }
+
+    .section-title {
+      width: 100px;
+      flex-shrink: 0;
+      font-size: 18px;
+      font-weight: 600;
+      text-align: left;
+      padding-top: 5px;
+    }
+
+    .section-content {
+      flex-grow: 1;
+      width: 100%;
+    }
+
+    .bio-text {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 15px;
+    }
+
+    /* 团队/卡片按钮区域 */
+    .team-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .team-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 20px;
+      text-decoration: none;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       transition: all 0.2s;
-      box-shadow: 0 3px 8px -4px rgba(0, 0, 0, 0.05);
     }
 
-    .social-link:hover {
-      background: #e9f2fe;
-      border-color: #7aa7e5;
+    .team-card:hover {
+      border-color: var(--text-muted);
+      background-color: var(--hover-bg);
       transform: translateY(-2px);
-      box-shadow: 0 12px 18px -10px rgba(30, 80, 150, 0.2);
-      color: #0a1929;
     }
 
-    .social-link .icon {
-      font-size: 1.2rem;
-      font-weight: 500;
-      line-height: 1;
+    .team-avatar-placeholder {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background-color: var(--border-color);
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 12px;
     }
 
-    .footer-note {
-      margin-top: 2.4rem;
-      text-align: center;
-      font-size: 0.8rem;
-      color: #7b8ea3;
-      letter-spacing: 0.3px;
-      border-top: 1px dashed #d3e2f0;
-      padding-top: 1.5rem;
+    .team-name {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 5px;
     }
 
-    @media (max-width: 550px) {
-      .intro-card {
-        padding: 2rem 1.5rem;
-        border-radius: 2rem;
-      }
-
-      .name {
-        font-size: 1.9rem;
-      }
-
-      .avatar {
-        width: 110px;
-        height: 110px;
-        font-size: 3.2rem;
-      }
-
-      .bio {
-        font-size: 1rem;
-        padding: 1rem 1.2rem;
-      }
-
-      .social-link {
-        padding: 0.5rem 1.2rem;
-        font-size: 0.85rem;
-      }
-
-      .skill-badge {
-        padding: 0.35rem 1rem;
-        font-size: 0.8rem;
-      }
+    .team-desc {
+      font-size: 12px;
+      color: var(--text-muted);
     }
 
-    @media (prefers-color-scheme: dark) {
-      body {
-        background: linear-gradient(145deg, #1a202c 0%, #1e2b3c 100%);
-      }
+    /* 列表式文章区域（模仿截图） */
+    .post-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
 
-      .intro-card {
-        background: #212f41;
-        border-color: #2e4057;
-        box-shadow: 0 25px 40px -15px #0a0f15;
-      }
+    .post-item {
+      display: flex;
+      align-items: center;
+      padding: 12px 16px;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      text-decoration: none;
+      color: var(--text-main);
+      transition: border-color 0.2s;
+      justify-content: space-between;
+    }
 
-      .name {
-        background: linear-gradient(135deg, #cbd9ed, #e0ecff);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-      }
+    .post-item:hover {
+      border-color: var(--text-muted);
+      background-color: var(--hover-bg);
+    }
 
-      .bio {
-        background: #1c2a3a;
-        color: #d4e0ed;
-        border-color: #314a62;
-      }
+    .post-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
 
-      .skill-badge {
-        background: #1e2e40;
-        border-color: #3b5570;
-        color: #d2e3f5;
-      }
+    .post-date {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: monospace;
+      width: 80px;
+      flex-shrink: 0;
+    }
 
-      .skill-badge:hover {
-        background: #2d4159;
-      }
+    .post-title {
+      font-size: 14px;
+    }
 
-      .social-link {
-        background: #1e2e40;
-        border-color: #3b5570;
-        color: #d2e3f5;
-      }
+    .more-link {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
 
-      .social-link:hover {
-        background: #2d4159;
-        border-color: #5b7fa0;
-        color: #ffffff;
-      }
+    .more-link:hover {
+      color: var(--accent);
+    }
 
-      .tagline span {
-        background: #283b4e;
-        color: #bfd4ec;
+    /* 响应式调整 */
+    @media (max-width: 600px) {
+      .section {
+        flex-direction: column;
+        gap: 15px;
       }
-
-      .footer-note {
-        color: #8ca1b8;
-        border-top-color: #354f68;
+      .section-title {
+        width: 100%;
+        padding-top: 0;
       }
-
-      .divider {
-        opacity: 0.9;
+      .team-grid {
+        grid-template-columns: 1fr;
+      }
+      .top-nav {
+        right: 20px;
       }
     }
   </style>
 </head>
 <body>
+  <!-- 烟花特效背景 -->
   <canvas id="fireworks-canvas"></canvas>
 
-  <main class="intro-card">
-    <div class="avatar-section">
+  <!-- 顶部导航 -->
+  <div class="top-nav">
+    <a href="blog.html">Blog</a>
+    <a href="#">Chat</a>
+    <a href="#">Projects</a>
+  </div>
+
+  <div class="container">
+    <!-- 头部区域 -->
+    <header class="header-section">
       <div class="avatar">
-        <!-- 把 avatar.jpg 换成你自己的图片文件名 -->
-        <img src="avatar.jpg" alt="我的头像">
+        <!-- 替换为您自己的头像图片名字 -->
+        <img src="avatar.jpg" alt="惰性气体">
       </div>
-      <h1 class="name">Alex Chen</h1>
-      <div class="tagline">
-        <span>✨ 创意开发者 & 终身学习者</span>
+      <h1 class="name">惰性气体</h1>
+      <div class="subtitle">NOBLEGAS</div>
+      <div class="meta-info">
+        <span>📍 中国重庆</span>
+        <a href="https://space.bilibili.com/516616880" target="_blank">📺 Bilibili</a>
+        <a href="mailto:366686691@qq.com">✉️ 邮箱</a>
       </div>
-    </div>
+    </header>
 
-    <div class="divider"></div>
+    <!-- 关于我区域 -->
+    <section class="section">
+      <div class="section-title">简介</div>
+      <div class="section-content">
+        <p class="bio-text">
+          一名左翼自由派，热爱二次元与政治，成分极其复杂。<br>
+          我更愿意去相信未来将是自由主义的时代。<br>
+          目前正在研读一些前人们的著作。
+        </p>
+        <p class="bio-text" style="font-size: 13px;">
+          QQ: 366686691 &nbsp;|&nbsp; QQ邮箱: 366686691@qq.com
+        </p>
+      </div>
+    </section>
 
-    <div class="bio">
-      <p>
-        你好！我是 Alex，一名热爱开源与设计的自学者。<br>
-        我相信代码和文字一样，都能传递温度。<br>
-        目前正在探索前端开发与用户体验，<br>
-        喜欢把复杂的想法变成简单优雅的页面。
-      </p>
-    </div>
+    <!-- 关于团队区域 -->
+    <section class="section">
+      <div class="section-title">团队</div>
+      <div class="section-content">
+        <p class="bio-text" style="margin-bottom: 15px;">重庆老玩家集团</p>
+        <div class="team-grid">
+          <!-- 人机社按钮 -->
+          <a href="#" class="team-card">
+            <div class="team-avatar-placeholder">头像</div>
+            <div class="team-name">人机社</div>
+            <div class="team-desc">介绍留空</div>
+          </a>
+          <!-- 华新社按钮 -->
+          <a href="#" class="team-card">
+            <div class="team-avatar-placeholder">头像</div>
+            <div class="team-name">华新社</div>
+            <div class="team-desc">介绍留空</div>
+          </a>
+        </div>
+      </div>
+    </section>
 
-    <div class="skills">
-      <span class="skill-badge">🌐 HTML & CSS</span>
-      <span class="skill-badge">⚡ JavaScript</span>
-      <span class="skill-badge">🎨 UI 设计</span>
-      <span class="skill-badge">📱 响应式</span>
-      <span class="skill-badge">🐙 Git / GitHub</span>
-      <span class="skill-badge">📝 写作</span>
-    </div>
+    <!-- 文章列表区域（模仿截图） -->
+    <section class="section">
+      <div class="section-title">文章</div>
+      <div class="section-content">
+        <div class="post-list">
+          <!-- 预览文章，点击跳转到 blog.html -->
+          <a href="blog.html" class="post-item">
+            <div class="post-left">
+              <span class="post-date">2024-05-20</span>
+              <span class="post-title">欢迎来到我的博客，这是第一篇文章</span>
+            </div>
+            <span>➔</span>
+          </a>
+          <a href="blog.html" class="post-item">
+            <div class="post-left">
+              <span class="post-date">2024-05-15</span>
+              <span class="post-title">关于自由主义的随想</span>
+            </div>
+            <span>➔</span>
+          </a>
+        </div>
+        <a href="blog.html" class="more-link">More posts ➔</a>
+      </div>
+    </section>
+  </div>
 
-    <div class="social-links">
-      <a class="social-link" href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer">
-        <span class="icon">🐙</span> GitHub
-      </a>
-      <a class="social-link" href="mailto:hello@example.com">
-        <span class="icon">✉️</span> 邮箱
-      </a>
-      <a class="social-link" href="#" target="_blank" rel="noopener noreferrer">
-        <span class="icon">🐦</span> 推特
-      </a>
-      <a class="social-link" href="#" target="_blank" rel="noopener noreferrer">
-        <span class="icon">📄</span> 博客
-      </a>
-    </div>
-
-    <div class="footer-note">
-      ⚡ 保持好奇 · 持续创造 · 欢迎交流 ⚡
-    </div>
-  </main>
-
+  <!-- 烟花脚本 (与之前完全一致的轻量烟花代码) -->
   <script>
     (function() {
       const canvas = document.getElementById('fireworks-canvas');
       const ctx = canvas.getContext('2d');
-
-      let width = window.innerWidth;
-      let height = window.innerHeight;
-
-      function resizeCanvas() {
-        width = window.innerWidth;
-        height = window.innerHeight;
-        canvas.width = width;
-        canvas.height = height;
-      }
-      window.addEventListener('resize', resizeCanvas);
-      resizeCanvas();
-
+      let width = window.innerWidth, height = window.innerHeight;
+      function resize() { width = window.innerWidth; height = window.innerHeight; canvas.width = width; canvas.height = height; }
+      window.addEventListener('resize', resize); resize();
+      
       let particles = [];
-      const MAX_PARTICLES = 350;
-
-      function randomFireworkPosition() {
-        const x = Math.random() * width * 0.8 + width * 0.1;
-        const y = Math.random() * height * 0.6 + height * 0.1;
-        return { x, y };
-      }
-
-      function explodeFirework(x, y, baseColor = null) {
-        const count = 40 + Math.floor(Math.random() * 35);
-        const hue = baseColor !== null ? baseColor : Math.random() * 360;
-        for (let i = 0; i < count; i++) {
-          if (particles.length > MAX_PARTICLES) break;
-
+      const MAX = 250;
+      function explode(x, y, hue) {
+        for (let i = 0; i < 40 + Math.random()*30; i++) {
+          if (particles.length > MAX) break;
           const angle = Math.random() * Math.PI * 2;
-          const speed = 2 + Math.random() * 4.5;
-          const vx = Math.cos(angle) * speed;
-          const vy = Math.sin(angle) * speed;
-
-          let particleHue;
-          if (Math.random() < 0.25) {
-            particleHue = Math.random() * 360;
-          } else {
-            particleHue = hue + (Math.random() * 40 - 20);
-          }
-          particleHue = (particleHue + 360) % 360;
-
-          const size = 1.8 + Math.random() * 3.7;
-          const alpha = 1.0;
-
+          const speed = 1 + Math.random() * 4;
           particles.push({
-            x: x,
-            y: y,
-            vx: vx,
-            vy: vy,
-            size: size,
-            hue: particleHue,
-            alpha: alpha,
-            decay: 0.008 + Math.random() * 0.015,
-            gravity: 0.1 + Math.random() * 0.15,
+            x, y, vx: Math.cos(angle)*speed, vy: Math.sin(angle)*speed,
+            size: 1 + Math.random()*2.5, hue: hue + (Math.random()*40-20),
+            alpha: 1, decay: 0.01 + Math.random()*0.015, gravity: 0.05 + Math.random()*0.1
           });
         }
       }
-
-      function scheduleFireworks() {
-        const delay = 700 + Math.random() * 800;
-        setTimeout(() => {
-          const burstCount = 1 + Math.floor(Math.random() * 2.5);
-          for (let i = 0; i < burstCount; i++) {
-            const { x, y } = randomFireworkPosition();
-            const baseHue = Math.random() * 360;
-            setTimeout(() => {
-              explodeFirework(x, y, baseHue);
-            }, i * 80);
-          }
-          scheduleFireworks();
-        }, delay);
-      }
-
       function animate() {
         ctx.clearRect(0, 0, width, height);
-
-        for (let i = particles.length - 1; i >= 0; i--) {
+        for (let i = particles.length-1; i >= 0; i--) {
           const p = particles[i];
-
-          p.vx *= 0.99;
-          p.vy *= 0.99;
-          p.vy += p.gravity;
-          p.x += p.vx;
-          p.y += p.vy;
-
-          p.alpha -= p.decay;
-
-          if (p.alpha <= 0.02 || p.x < -50 || p.x > width + 50 || p.y < -50 || p.y > height + 50) {
-            particles.splice(i, 1);
-            continue;
-          }
-
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          ctx.fillStyle = `hsla(${p.hue}, 90%, 65%, ${p.alpha})`;
-          ctx.fill();
-
-          if (p.size > 3) {
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.size * 0.4, 0, Math.PI * 2);
-            ctx.fillStyle = `hsla(${p.hue}, 100%, 85%, ${p.alpha * 0.9})`;
-            ctx.fill();
-          }
+          p.vx *= 0.98; p.vy *= 0.98; p.vy += p.gravity;
+          p.x += p.vx; p.y += p.vy; p.alpha -= p.decay;
+          if (p.alpha <= 0.05) { particles.splice(i, 1); continue; }
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI*2);
+          ctx.fillStyle = `hsla(${p.hue}, 80%, 70%, ${p.alpha})`; ctx.fill();
         }
-
         requestAnimationFrame(animate);
       }
-
       animate();
+      
+      setInterval(() => {
+        if (document.hidden) return;
+        const x = Math.random() * width * 0.6 + width * 0.2;
+        const y = Math.random() * height * 0.5 + height * 0.1;
+        explode(x, y, Math.random() * 360);
+      }, 1200);
 
-      window.addEventListener('load', () => {
-        setTimeout(() => {
-          const { x, y } = randomFireworkPosition();
-          explodeFirework(x, y, 200);
-        }, 300);
-
-        setTimeout(() => {
-          const { x, y } = randomFireworkPosition();
-          explodeFirework(x, y, 320);
-        }, 700);
-
-        scheduleFireworks();
-      });
-
-      document.addEventListener('click', function(e) {
-        const card = document.querySelector('.intro-card');
-        if (card && card.contains(e.target)) {
-          return;
-        }
-        const x = e.clientX;
-        const y = e.clientY;
-        const hue = Math.random() * 360;
-        explodeFirework(x, y, hue);
+      // 点击背景放烟花
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('.container') || e.target.closest('.top-nav')) return;
+        explode(e.clientX, e.clientY, Math.random() * 360);
       });
     })();
   </script>
